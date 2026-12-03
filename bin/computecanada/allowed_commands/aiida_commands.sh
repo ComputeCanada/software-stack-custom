@@ -18,7 +18,8 @@ ALLOWED_DIR=$1
   # Fixed field list: free-text fields (AdminComment, Comment, SubmitLine, ...) can contain '|' and break AiiDA's parsing.
   if [[ $SSH_ORIGINAL_COMMAND =~ sacct\ --format=.*\ --parsable\ --jobs=([0-9]+)\ \)\'$ ]]; then
       fmt=JobID,JobName,Partition,Account,User,State,ExitCode,DerivedExitCode,Submit,Start,End,Elapsed,Timelimit,AllocCPUS,AllocTRES,ReqMem,MaxRSS,MaxVMSize,NNodes,NodeList
-      echo "$(date) running: sacct --format=$fmt --parsable --jobs=${BASH_REMATCH[1]}" >> "$HOME/command.log"
+  # uncomment for debugging 
+  #      echo "$(date) running: sacct --format=$fmt --parsable --jobs=${BASH_REMATCH[1]}" >> "$HOME/command.log"
       exec sacct --format="$fmt" --parsable --jobs="${BASH_REMATCH[1]}"
   fi
 
